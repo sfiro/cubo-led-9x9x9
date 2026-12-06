@@ -138,6 +138,8 @@ Luego abre <http://localhost:8765/simulador/> (o `?tam=10`).
 - **10×10×10 v4:** el QR por internet (`cubo.ingenioabstracto.co`, con un túnel de Cloudflare)
   y un código en el cubo para jugar solo en la tienda.
 - **10×10×10 v5:** mover el cubo con el giroscopio del celular, dibujar, y descuentos.
+- **Asistente: un modelo más grande en un PC** (HP i7-1355U, 16 GB), con respaldo en el de la
+  Pi. Plan en [asistente_voz/PRUEBA_MODELO_PC.md](asistente_voz/PRUEBA_MODELO_PC.md).
 - **Asistente:** medios de pago y envíos de la tienda, una frase por categoría de producto, y
   aclarar los nombres raros del catálogo.
 - Usar los 16 niveles de brillo en la Pico W sola del 9×9×9, que hoy enciende y apaga.

@@ -410,6 +410,9 @@ journalctl --user -u asistente -f
 | Las luces no van con la voz | Ajusta `AJUSTE_SINCRONIA_S` (positivo si las luces van antes que el sonido) |
 
 ## Ideas para seguir
+- **En curso: un modelo más grande en un PC de la tienda**, con respaldo en el modelo de la Pi.
+  El plan completo (comparar modelos en el PC y luego conectar la Pi) está en
+  [PRUEBA_MODELO_PC.md](PRUEBA_MODELO_PC.md).
 - Control de velocidad y duración de las animaciones ("más rápido", "por 5 minutos").
 - Interrumpir al asistente mientras habla (necesita cancelación de eco).
 - Un detector de "hola cubo" entrenado (openWakeWord), para no depender de Whisper estando
