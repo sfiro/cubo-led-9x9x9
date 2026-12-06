@@ -1,6 +1,9 @@
 # Prueba: un modelo más grande en un PC, para el asistente de la tienda
 
-**Estado:** fase 1 por hacer · **Creado:** 2026-12-05
+**Estado:** fase 1 hecha el 2026-12-05: ningún modelo gana claramente en el HP i7-1355U, así que
+la fase 2 no se recomienda con ese PC. Ver
+[pruebas_modelos/2026-12-05-hp-i7-1355u.md](pruebas_modelos/2026-12-05-hp-i7-1355u.md).
+· **Creado:** 2026-12-05
 
 Este documento es el plan completo para probar si un modelo de lenguaje más grande, corriendo en
 un PC con Windows, responde mejor que el que tiene hoy la Raspberry Pi 5. Está escrito para que
