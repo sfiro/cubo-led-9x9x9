@@ -18,7 +18,7 @@ Cómo funciona por dentro (cableado, cadena de bits, multiplexado, software y pr
 
 | Proyecto | Cubo | Hardware | Versión | Estado |
 |---|---|---|---|---|
-| **[Asistente de voz](asistente_voz/README.md)** | 9×9×9 | Raspberry Pi 5 + Pico | `asistente-v5.12` | En la tienda **Cali Abstracto**. Arranca solo al encender la Pi. Conversa sobre la tienda y sobre Cali, y pone las animaciones con la voz |
+| **[Asistente de voz](asistente_voz/README.md)** | 9×9×9 | Raspberry Pi 5 + Pico | `asistente-v5.13` | En la tienda **Cali Abstracto**. Arranca solo al encender la Pi. Conversa sobre la tienda y sobre Cali, y pone las animaciones con la voz. Puede pedir las respuestas a un modelo más grande en un PC del WiFi, con respaldo en la Pi |
 | **[Cubo 10×10×10](cubo10/README.md)** | 10×10×10 | Pico (luego + Raspberry Pi 3B+) | `cubo10-v2.0` | Funciona solo con la Pico: al encenderla recorre 41 animaciones. Sigue la v3: página web para el celular con QR |
 | **[Pico W sola](pico_w/LEEME.md)** | 9×9×9 | Pico W | — | 34 animaciones y una página web por WiFi para elegirlas |
 | **[Simulador](simulador/LEEME.md)** | los dos | Navegador | — | Corre las mismas animaciones en 3D: [9×9×9](https://sfiro.github.io/cubo-led-9x9x9/simulador/) y [10×10×10](https://sfiro.github.io/cubo-led-9x9x9/simulador/?tam=10) |
@@ -98,7 +98,7 @@ Cada proyecto guarda sus versiones como **etiquetas de git** y documenta cada un
 
 | Proyecto | Etiquetas | Documentos |
 |---|---|---|
-| Asistente de voz | `asistente-v1.0` … `asistente-v5.12` | [asistente_voz/versiones/](asistente_voz/versiones/README.md) |
+| Asistente de voz | `asistente-v1.0` … `asistente-v5.13` | [asistente_voz/versiones/](asistente_voz/versiones/README.md) |
 | Cubo 10×10×10 | `cubo10-v1.0`, `cubo10-v2.0` | [cubo10/versiones/](cubo10/versiones/README.md) |
 
 Todas las etiquetas: <https://github.com/sfiro/cubo-led-9x9x9/tags>.
@@ -139,7 +139,9 @@ Luego abre <http://localhost:8765/simulador/> (o `?tam=10`).
   y un código en el cubo para jugar solo en la tienda.
 - **10×10×10 v5:** mover el cubo con el giroscopio del celular, dibujar, y descuentos.
 - **Asistente: un modelo más grande en un PC** (HP i7-1355U, 16 GB), con respaldo en el de la
-  Pi. Plan en [asistente_voz/PRUEBA_MODELO_PC.md](asistente_voz/PRUEBA_MODELO_PC.md).
+  Pi. Hecho en la [v5.13](asistente_voz/versiones/v5.13.md); falta probarlo en la Pi y
+  reservar la IP del PC en el router. Plan en
+  [asistente_voz/PRUEBA_MODELO_PC.md](asistente_voz/PRUEBA_MODELO_PC.md).
 - **Asistente:** medios de pago y envíos de la tienda, una frase por categoría de producto, y
   aclarar los nombres raros del catálogo.
 - Usar los 16 niveles de brillo en la Pico W sola del 9×9×9, que hoy enciende y apaga.

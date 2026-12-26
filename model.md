@@ -27,6 +27,8 @@ nada. El asistente de voz tiene su propio modelo, más detallado:
   Corren en la Pico, en la Raspberry Pi (con `asistente_voz/raspberry/animaciones_pi.py`) y en
   el simulador, sin cambiar el código.
 - **La Raspberry Pi**, cuando la hay, piensa y genera los cuadros; la Pico solo los muestra.
+  Desde la v5.13 del asistente, la Pi 5 puede pedir las respuestas a un modelo más grande en un
+  PC del mismo WiFi, y responde ella misma si el PC no está.
 
 ## 2. Estructura física y eléctrica
 

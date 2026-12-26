@@ -25,6 +25,8 @@ que pasa dentro del cubo (registros, mapa de bits, multiplexado) está en el
 
 - **La Pi** hace todo lo que necesita potencia: reconocer la voz, generar la respuesta,
   sintetizar la voz, analizar el audio y calcular cada cuadro del cubo.
+- **Un PC del mismo WiFi** (opcional, v5.13) puede responder en lugar del Ollama de la Pi, con
+  un modelo más grande. Si no responde a tiempo, responde la Pi (sección 12).
 - **La Pico** solo refresca el cubo. Recibe un cuadro, lo copia a `vox` y llama a
   `mostrar()`. El refresco de los 9 pisos lo siguen haciendo el PIO y el DMA, así que el
   cubo no parpadea aunque Linux haga pausas.
@@ -241,7 +243,27 @@ texto ─► comandos ─► pregunta frecuente (≥ UMBRAL_PREGUNTA_EXACTA) ─
   frecuentes se reconocen si comparten el 80 % de las palabras.
 - Los detalles y los umbrales están en [versiones/v5.md](versiones/v5.md).
 
-## 12. Decisiones y límites
+## 12. Modelo en otro computador (v5.13)
+
+```
+preguntar() ─► OLLAMA_URL_REMOTO configurado y sin pausa?
+                 │ sí                                   │ no
+                 ▼                                      │
+   /api/version del PC (ESPERA_REMOTO_S) ── falla ──┐   │
+                 │ ok                               │   │
+                 ▼                                  ▼   ▼
+   /api/chat del PC: 1a palabra en          Ollama de la Pi (OLLAMA_URL, MODELO)
+   ESPERA_PRIMERA_PALABRA_S ── falla ─► pausa PAUSA_REMOTO_S, y a la Pi
+```
+
+- Solo la respuesta va al PC. Los embeddings (`bge-m3`) y todo lo demás siguen en la Pi.
+- Si el PC falla después de empezar a responder, no se puede cambiar a la Pi (ya se dijo una
+  parte): queda lo que alcanzó a decir y empieza la pausa.
+- `asistente.ORIGEN` ("PC qwen2.5:3b", "Pi qwen2.5:1.5b (respaldo)") sale en el log `[ollama]`.
+- Con un PC configurado, el modelo de la Pi queda cargado siempre (`keep_alive: -1`), para que
+  el respaldo no tenga que cargarse. Detalles en [versiones/v5.13.md](versiones/v5.13.md).
+
+## 13. Decisiones y límites
 
 - **Half duplex**: el micrófono se ignora mientras el asistente habla. Para poder interrumpirlo
   hace falta cancelación de eco (un altavoz de conferencias, o el módulo AEC de

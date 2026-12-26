@@ -256,15 +256,16 @@ def base_productos():
 
 
 def ollama():
-    from asistente import preguntar
+    import asistente
     t = time.monotonic()
     primera = None
     respuesta = ""
-    for pedazo in preguntar([{"role": "user", "content": "Saluda en una sola frase corta."}]):
+    for pedazo in asistente.preguntar([{"role": "user", "content": "Saluda en una sola frase corta."}]):
         primera = primera or time.monotonic()
         respuesta += pedazo
+    # v5.13: asistente.ORIGEN dice si respondio el PC o la Pi
     print("  %s: %s\n  (primera palabra en %.1f s, total %.1f s)"
-          % (config.MODELO, respuesta.strip(), (primera or t) - t, time.monotonic() - t))
+          % (asistente.ORIGEN, respuesta.strip(), (primera or t) - t, time.monotonic() - t))
     if not respuesta.strip():
         raise RuntimeError("respuesta vacia")
     return respuesta.strip()

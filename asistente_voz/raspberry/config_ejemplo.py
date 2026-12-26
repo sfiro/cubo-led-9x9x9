@@ -56,6 +56,16 @@ INSTRUCCIONES = (
 MAX_HISTORIAL = 0           # respuestas anteriores que se le pasan al modelo (v5.9; antes 2).
                             # Con 0 solo va la pregunta anterior, para entender "¿y cuánto valen?".
 
+# ---- Modelo en otro computador (v5.13) -------------------------------------
+# Un PC en el mismo WiFi con Ollama abierto a la red local (ver ../PRUEBA_MODELO_PC.md,
+# fase 2). Si responde, contesta su modelo; si no, el de la Pi (MODELO). La busqueda
+# en los documentos (bge-m3) sigue siempre en la Pi, con OLLAMA_URL.
+OLLAMA_URL_REMOTO = None        # por ejemplo "http://192.168.1.22:11434"; None = solo la Pi
+MODELO_REMOTO = "qwen2.5:3b"
+ESPERA_REMOTO_S = 2             # si el PC no contesta en este tiempo (apagado), responde la Pi
+ESPERA_PRIMERA_PALABRA_S = 15   # si contesta pero no empieza a responder en este tiempo, la Pi
+PAUSA_REMOTO_S = 60             # despues de una falla del PC, responde solo la Pi este tiempo
+
 # ---- Lo que sabe el cubo (v5) ----------------------------------------------
 # Documentos en ../conocimiento/ (la tienda, Cali, preguntas frecuentes). Si esa
 # carpeta no existe se usa ../conocimiento_ejemplo/. Ver ../conocimiento_ejemplo/LEEME.md

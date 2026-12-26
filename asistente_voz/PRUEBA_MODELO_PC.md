@@ -1,8 +1,9 @@
 # Prueba: un modelo más grande en un PC, para el asistente de la tienda
 
-**Estado:** fase 1 hecha el 2026-12-05: ningún modelo gana claramente en el HP i7-1355U, así que
-la fase 2 no se recomienda con ese PC. Ver
-[pruebas_modelos/2026-12-05-hp-i7-1355u.md](pruebas_modelos/2026-12-05-hp-i7-1355u.md).
+**Estado:** fase 1 hecha el 2026-12-05: ningún modelo gana claramente en el HP i7-1355U (ver
+[pruebas_modelos/2026-12-05-hp-i7-1355u.md](pruebas_modelos/2026-12-05-hp-i7-1355u.md)).
+Fase 2 hecha en el PC y en el código el 2026-12-26, con `qwen2.5:3b`
+([v5.13](versiones/v5.13.md)); falta probarla en la Pi y reservar la IP del PC en el router.
 · **Creado:** 2026-12-05
 
 Este documento es el plan completo para probar si un modelo de lenguaje más grande, corriendo en

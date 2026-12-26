@@ -42,6 +42,7 @@ def preparar():
     config = asistente.config
     if os.environ.get("OLLAMA_URL"):
         config.OLLAMA_URL = os.environ["OLLAMA_URL"]
+    config.OLLAMA_URL_REMOTO = None     # v5.13: se prueban los modelos pedidos, en OLLAMA_URL
     carpeta = conocimiento.carpeta_conocimiento(getattr(config, "CARPETA_CONOCIMIENTO", None))
     mensaje = productos.preparar(carpeta)       # catalogo.md, como al arrancar el asistente
     if mensaje:

@@ -22,6 +22,9 @@
 # v5.5: mientras el modelo piensa dice una frase corta de espera ("Déjame ver"),
 # empieza a hablar en la primera coma, respuestas mas cortas, y el log muestra
 # cuanto tardo Ollama en leer y en escribir. Ver ../versiones/v5.5.md.
+# v5.13: puede pedir la respuesta a un modelo mas grande en otro computador de la
+# red (OLLAMA_URL_REMOTO). Si ese computador no responde, responde el modelo de la
+# Pi. Ver ../versiones/v5.13.md.
 #
 # Un turno a la vez: mientras el cubo habla, el microfono se ignora para que
 # no se escuche a si mismo. Ctrl-C para salir.
@@ -55,7 +58,7 @@ from cubo_usb import abrir_cubo
 from visual import Animador
 from voz import Frases, Voz, limpiar
 
-VERSION = "5.12"
+VERSION = "5.13"
 # v5: los fija principal(). INSTRUCCIONES reemplaza a config.INSTRUCCIONES si hay
 # personalidad.md, y SABER busca en los documentos.
 INSTRUCCIONES = None
@@ -63,6 +66,8 @@ SABER = None
 CATALOGO = None             # v5.1: productos.Catalogo
 ESPERAS = []                # v5.5: audios de las frases de espera, ya sintetizados
 ESTADISTICAS = {}           # v5.5: lo que informa Ollama al terminar cada respuesta
+ORIGEN = ""                 # v5.13: quien respondio la ultima vez ("PC qwen2.5:3b", "Pi qwen2.5:1.5b")
+PAUSA_REMOTO_HASTA = 0.0    # v5.13: despues de una falla, no se le pregunta al PC hasta esta hora
 SR_WHISPER = 16000
 
 
@@ -129,12 +134,80 @@ def escuchar_pregunta(mic, anim, espera_max_s=None, mostrar=True, rep=None):
 def preguntar(historial, extra=""):
     # Pide la respuesta a Ollama y la entrega en pedazos a medida que se genera.
     # extra: lo que se agrega a las instrucciones (la lista de animaciones)
+    # v5.13: si hay un modelo en otro computador (OLLAMA_URL_REMOTO), primero se le
+    # pregunta a el. Si no contesta en ESPERA_REMOTO_S (apagado o fuera del WiFi), o no
+    # empieza a responder en ESPERA_PRIMERA_PALABRA_S, responde el modelo de la Pi: el
+    # cubo nunca se queda callado porque el PC este apagado. Despues de una falla, la Pi
+    # responde sola PAUSA_REMOTO_S, para no esperar al PC en cada pregunta.
+    global ORIGEN, PAUSA_REMOTO_HASTA
+    ESTADISTICAS.clear()
+    url = getattr(config, "OLLAMA_URL_REMOTO", None)
+    respaldo = False
+    if url and time.monotonic() >= PAUSA_REMOTO_HASTA:
+        modelo = getattr(config, "MODELO_REMOTO", config.MODELO)
+        empezo = False
+        try:
+            pc_encendido(url)
+            ORIGEN = "PC %s" % modelo
+            for pedazo in pedir(url, modelo, historial, extra,
+                                getattr(config, "ESPERA_PRIMERA_PALABRA_S", 15), None):
+                empezo = empezo or bool(pedazo)
+                yield pedazo
+            return
+        except Exception as e:
+            pausa = getattr(config, "PAUSA_REMOTO_S", 60)
+            PAUSA_REMOTO_HASTA = time.monotonic() + pausa
+            print("[ollama] el PC no respondio (%s): responde la Pi los proximos %d s"
+                  % (str(e) or e.__class__.__name__, pausa))
+            if empezo:          # ya dijo parte de la respuesta: no se puede empezar otra
+                raise
+            respaldo = True
+    ORIGEN = "Pi %s%s" % (config.MODELO, " (respaldo)" if respaldo else "")
+    yield from pedir(config.OLLAMA_URL, config.MODELO, historial, extra, 120, keep_alive_local())
+
+
+def keep_alive_local():
+    # Cuanto deja Ollama cargado el modelo de la Pi entre preguntas. v5.13: con un PC, para
+    # siempre, porque puede pasar mucho tiempo sin usarse y al fallar el PC tiene que estar listo
+    return -1 if getattr(config, "OLLAMA_URL_REMOTO", None) else "30m"
+
+
+def pc_encendido(url):
+    # v5.13: pregunta rapida (unos milisegundos) para saber si el Ollama del PC esta en la red.
+    # Si no, lanza la excepcion de urllib en ESPERA_REMOTO_S
+    with urllib.request.urlopen(url + "/api/version", timeout=getattr(config, "ESPERA_REMOTO_S", 2)):
+        pass
+
+
+def precargar(extra):
+    # Carga los modelos con las mismas instrucciones de siempre: asi la 1a respuesta no
+    # tarda y Ollama ya tiene leidas las instrucciones. v5.13: el de la Pi siempre (es el
+    # respaldo), y el del PC si esta encendido. Solo falla si falla el de la Pi.
+    global PAUSA_REMOTO_HASTA
+    hola = [{"role": "user", "content": "Hola"}]
+    for _ in pedir(config.OLLAMA_URL, config.MODELO, hola, extra, 120, keep_alive_local()):
+        pass
+    url = getattr(config, "OLLAMA_URL_REMOTO", None)
+    if url:
+        modelo = getattr(config, "MODELO_REMOTO", config.MODELO)
+        try:
+            pc_encendido(url)
+            for _ in pedir(url, modelo, hola, extra, 90, None):      # cargarlo puede tardar
+                pass
+            print("Modelo del PC: %s en %s" % (modelo, url))
+        except Exception as e:
+            PAUSA_REMOTO_HASTA = time.monotonic() + getattr(config, "PAUSA_REMOTO_S", 60)
+            print("AVISO: el PC (%s) no respondio: %s. Mientras tanto responde la Pi." % (url, e))
+
+
+def pedir(url, modelo, historial, extra, espera_s, keep_alive):
+    # Una pregunta a un Ollama. espera_s: lo maximo que se espera cada pedazo (el primero
+    # incluido). keep_alive None: lo que diga el Ollama de ese computador (OLLAMA_KEEP_ALIVE)
     cuerpo = {
-        "model": config.MODELO,
+        "model": modelo,
         "messages": [{"role": "system", "content": (INSTRUCCIONES or config.INSTRUCCIONES) + extra}]
                     + historial,
         "stream": True,
-        "keep_alive": "30m",        # deja el modelo cargado entre preguntas
         # Ollama corta sin avisar lo que no cabe en la ventana, empezando por las
         # instrucciones: con los documentos se fija en 8192 tokens
         # num_predict: corta respuestas largas, que en la Pi tardan en generarse
@@ -143,10 +216,12 @@ def preguntar(historial, extra=""):
                     "num_predict": getattr(config, "MAX_PALABRAS_RESPUESTA", 100),
                     "temperature": getattr(config, "TEMPERATURA", 0.5)},
     }
-    pedido = urllib.request.Request(config.OLLAMA_URL + "/api/chat",
+    if keep_alive is not None:
+        cuerpo["keep_alive"] = keep_alive       # deja el modelo cargado entre preguntas
+    pedido = urllib.request.Request(url + "/api/chat",
                                     data=json.dumps(cuerpo).encode(),
                                     headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(pedido, timeout=120) as r:
+    with urllib.request.urlopen(pedido, timeout=espera_s) as r:
         for linea in r:
             if not linea.strip():
                 continue
@@ -158,6 +233,8 @@ def preguntar(historial, extra=""):
                 ESTADISTICAS.clear()
                 ESTADISTICAS.update(dato)
                 return
+    # v5.13: la conexion se cerro sin el ultimo pedazo (por ejemplo, el WiFi se cayo)
+    raise RuntimeError("la respuesta se corto antes de terminar")
 
 
 def resumen_ollama():
@@ -168,8 +245,9 @@ def resumen_ollama():
         return ""
     leidos, t_leer = e.get("prompt_eval_count", 0), e.get("prompt_eval_duration", 0) / 1e9
     escritos, t_escribir = e["eval_count"], e.get("eval_duration", 0) / 1e9
-    return "leyo %d tokens en %.1f s (%.0f/s), escribio %d en %.1f s (%.0f/s)" % (
-        leidos, t_leer, leidos / t_leer if t_leer else 0,
+    # v5.13: y quien respondio, el PC o la Pi
+    return "%s: leyo %d tokens en %.1f s (%.0f/s), escribio %d en %.1f s (%.0f/s)" % (
+        ORIGEN, leidos, t_leer, leidos / t_leer if t_leer else 0,
         escritos, t_escribir, escritos / t_escribir if t_escribir else 0)
 
 
@@ -410,12 +488,9 @@ def principal():
     anim.start()
     locutor.start()
 
-    # Precargar el modelo con las mismas instrucciones de siempre: asi la 1a
-    # respuesta no tarda y Ollama ya tiene leidas las instrucciones
     anim.estado = "pensando"
     try:
-        for _ in preguntar([{"role": "user", "content": "Hola"}], comandos.instrucciones_cubo()):
-            pass
+        precargar(comandos.instrucciones_cubo())
     except Exception as e:
         print("No pude hablar con Ollama en %s: %s" % (config.OLLAMA_URL, e))
         raise SystemExit(1)

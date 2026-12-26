@@ -8,7 +8,7 @@ pedir con la voz las 34 animaciones del cubo ("pon la lluvia", "¿qué hora es?"
 Desde la v3 el cubo tiene 16 niveles de brillo: bordes suaves, estela en las animaciones y
 brillo por voz ("baja el brillo"). Desde la v4 duerme hasta que le dices **"hola cubo"**.
 
-**Versión actual: 5.12**: el cubo de Cali Abstracto. Entiende muchas formas de pedir y de detener animaciones ("coloca la lluvia", "pon otra", "detener animaciones"), aunque Whisper escriba mal el nombre, y sigue el tema en la conversación ([v5.12](versiones/v5.12.md)). Responde sobre la tienda de artesanías y sobre Cali con documentos que tú escribes (ver [versiones/v5.md](versiones/v5.md)). Lo que trae cada versión y cómo volver a una anterior está en
+**Versión actual: 5.13**: el cubo de Cali Abstracto. Puede pedir las respuestas a un modelo más grande en un PC del mismo WiFi y, si el PC no responde, responde el de la Pi ([v5.13](versiones/v5.13.md)). Entiende muchas formas de pedir y de detener animaciones ("coloca la lluvia", "pon otra", "detener animaciones"), aunque Whisper escriba mal el nombre, y sigue el tema en la conversación ([v5.12](versiones/v5.12.md)). Responde sobre la tienda de artesanías y sobre Cali con documentos que tú escribes (ver [versiones/v5.md](versiones/v5.md)). Lo que trae cada versión y cómo volver a una anterior está en
 [versiones/](versiones/README.md).
 
 ```
@@ -411,8 +411,8 @@ journalctl --user -u asistente -f
 
 ## Ideas para seguir
 - **En curso: un modelo más grande en un PC de la tienda**, con respaldo en el modelo de la Pi.
-  El plan completo (comparar modelos en el PC y luego conectar la Pi) está en
-  [PRUEBA_MODELO_PC.md](PRUEBA_MODELO_PC.md).
+  El código está en la [v5.13](versiones/v5.13.md); falta probarlo en la Pi. El plan completo
+  está en [PRUEBA_MODELO_PC.md](PRUEBA_MODELO_PC.md).
 - Control de velocidad y duración de las animaciones ("más rápido", "por 5 minutos").
 - Interrumpir al asistente mientras habla (necesita cancelación de eco).
 - Un detector de "hola cubo" entrenado (openWakeWord), para no depender de Whisper estando
