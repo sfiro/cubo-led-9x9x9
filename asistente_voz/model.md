@@ -157,7 +157,7 @@ de 0.1 ms por cuadro.
 |---|---|---|
 | `reposo` | `reposo(t)` | Cáscara esférica de radio 2.2 ± 0.9, con un período de 3 s |
 | `escuchando` | `escuchando(t, nivel)` | Cilindro de radio y altura proporcionales al volumen del micrófono |
-| `pensando` | `pensando(t)` | Doble hélice de radio 3 que gira a 3.5 rad/s |
+| `pensando` | `pensando(t)` | Espiral de dos brazos a todo brillo, entre radio 0.4 y 4.9, que gira a 2.5 rad/s y se tuerce 0.6 rad por piso, con una cola que se desvanece (v5.14) |
 | `hablando` | `Ondas` | Núcleo que late con el volumen, y cáscaras de radio 1.8, 3.4 y 5.0 que muestran el volumen de 3, 6 y 9 cuadros atrás |
 | `hablando` | `esfera` | Una cáscara de radio 0.6 + 3.6 × nivel |
 | `hablando` | `espectro` | Cada columna `x` es una banda: altura y profundidad según su energía |

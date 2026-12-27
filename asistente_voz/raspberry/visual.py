@@ -41,10 +41,16 @@ def escuchando(t, nivel):
 
 
 def pensando(t):
-    # Doble helice girando, como si estuviera procesando
-    dif = np.abs(np.angle(np.exp(1j * (ANGULO - 3.5 * t - 0.5 * Z))))     # 0..pi
-    al_brazo = np.minimum(dif, np.pi - dif)                                 # a cualquiera de los 2
-    return np.minimum(_banda(al_brazo, 0.45), _banda(RADIO_H - 3.0, 0.8))
+    # Espiral de dos brazos que sube girando, con una cola que se desvanece detras de
+    # cada brazo para que se note el giro. v5.14: antes era una doble helice de bordes
+    # suaves que, con la gamma, quedaba tenue (ningun LED a todo brillo) y en la tienda
+    # el cubo parecia apagado mientras pensaba. Ahora los brazos van a todo brillo.
+    detras = (2.5 * t + 0.6 * Z - ANGULO) % np.pi           # angulo desde que paso un brazo
+    al_brazo = RADIO_H * np.minimum(detras, np.pi - detras)  # distancia en LEDs al brazo
+    brazo = np.clip(1.5 - al_brazo / 0.55, 0, 1)
+    cola = 0.7 * np.exp(-detras / 0.9) * (detras < 2.0)
+    anillo = np.clip((4.9 - RADIO_H) / 0.5, 0, 1) * np.clip((RADIO_H - 0.4) / 0.5, 0, 1)
+    return np.maximum(brazo, cola) * anillo
 
 
 # ---- mientras habla: reciben el nivel (0..1) y 9 bandas (0..1) --------------

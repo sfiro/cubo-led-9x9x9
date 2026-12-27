@@ -18,7 +18,7 @@ Cómo funciona por dentro (cableado, cadena de bits, multiplexado, software y pr
 
 | Proyecto | Cubo | Hardware | Versión | Estado |
 |---|---|---|---|---|
-| **[Asistente de voz](asistente_voz/README.md)** | 9×9×9 | Raspberry Pi 5 + Pico | `asistente-v5.13` | En la tienda **Cali Abstracto**. Arranca solo al encender la Pi. Conversa sobre la tienda y sobre Cali, y pone las animaciones con la voz. Puede pedir las respuestas a un modelo más grande en un PC del WiFi, con respaldo en la Pi |
+| **[Asistente de voz](asistente_voz/README.md)** | 9×9×9 | Raspberry Pi 5 + Pico | `asistente-v5.14` | En la tienda **Cali Abstracto**. Arranca solo al encender la Pi. Conversa sobre la tienda y sobre Cali, y pone las animaciones con la voz. Puede pedir las respuestas a un modelo más grande en un PC del WiFi, con respaldo en la Pi |
 | **[Cubo 10×10×10](cubo10/README.md)** | 10×10×10 | Pico (luego + Raspberry Pi 3B+) | `cubo10-v2.0` | Funciona solo con la Pico: al encenderla recorre 41 animaciones. Sigue la v3: página web para el celular con QR |
 | **[Pico W sola](pico_w/LEEME.md)** | 9×9×9 | Pico W | — | 34 animaciones y una página web por WiFi para elegirlas |
 | **[Simulador](simulador/LEEME.md)** | los dos | Navegador | — | Corre las mismas animaciones en 3D: [9×9×9](https://sfiro.github.io/cubo-led-9x9x9/simulador/) y [10×10×10](https://sfiro.github.io/cubo-led-9x9x9/simulador/?tam=10) |
@@ -98,7 +98,7 @@ Cada proyecto guarda sus versiones como **etiquetas de git** y documenta cada un
 
 | Proyecto | Etiquetas | Documentos |
 |---|---|---|
-| Asistente de voz | `asistente-v1.0` … `asistente-v5.13` | [asistente_voz/versiones/](asistente_voz/versiones/README.md) |
+| Asistente de voz | `asistente-v1.0` … `asistente-v5.14` | [asistente_voz/versiones/](asistente_voz/versiones/README.md) |
 | Cubo 10×10×10 | `cubo10-v1.0`, `cubo10-v2.0` | [cubo10/versiones/](cubo10/versiones/README.md) |
 
 Todas las etiquetas: <https://github.com/sfiro/cubo-led-9x9x9/tags>.

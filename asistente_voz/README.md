@@ -8,7 +8,7 @@ pedir con la voz las 34 animaciones del cubo ("pon la lluvia", "¿qué hora es?"
 Desde la v3 el cubo tiene 16 niveles de brillo: bordes suaves, estela en las animaciones y
 brillo por voz ("baja el brillo"). Desde la v4 duerme hasta que le dices **"hola cubo"**.
 
-**Versión actual: 5.13**: el cubo de Cali Abstracto. Puede pedir las respuestas a un modelo más grande en un PC del mismo WiFi y, si el PC no responde, responde el de la Pi ([v5.13](versiones/v5.13.md)). Entiende muchas formas de pedir y de detener animaciones ("coloca la lluvia", "pon otra", "detener animaciones"), aunque Whisper escriba mal el nombre, y sigue el tema en la conversación ([v5.12](versiones/v5.12.md)). Responde sobre la tienda de artesanías y sobre Cali con documentos que tú escribes (ver [versiones/v5.md](versiones/v5.md)). Lo que trae cada versión y cómo volver a una anterior está en
+**Versión actual: 5.14**: el cubo de Cali Abstracto. Mientras piensa muestra una espiral girando, bien visible ([v5.14](versiones/v5.14.md)). Puede pedir las respuestas a un modelo más grande en un PC del mismo WiFi y, si el PC no responde, responde el de la Pi ([v5.13](versiones/v5.13.md)). Entiende muchas formas de pedir y de detener animaciones ("coloca la lluvia", "pon otra", "detener animaciones"), aunque Whisper escriba mal el nombre, y sigue el tema en la conversación ([v5.12](versiones/v5.12.md)). Responde sobre la tienda de artesanías y sobre Cali con documentos que tú escribes (ver [versiones/v5.md](versiones/v5.md)). Lo que trae cada versión y cómo volver a una anterior está en
 [versiones/](versiones/README.md).
 
 ```
@@ -27,7 +27,7 @@ están en [model.md](model.md).
 |---|---|
 | En reposo | Una esfera hueca que "respira" |
 | Escuchando | Un cilindro que crece con el volumen de tu voz |
-| Pensando | Una doble hélice girando |
+| Pensando | Una espiral girando |
 | Hablando | Ondas que salen del centro con cada sílaba (o una esfera, o un ecualizador) |
 | Sin la Pi | La Pico muestra sola una esfera que respira |
 | Con una animación elegida (v2) | La animación, en vez de la esfera de reposo |

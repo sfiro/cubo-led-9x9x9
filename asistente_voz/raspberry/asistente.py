@@ -25,6 +25,8 @@
 # v5.13: puede pedir la respuesta a un modelo mas grande en otro computador de la
 # red (OLLAMA_URL_REMOTO). Si ese computador no responde, responde el modelo de la
 # Pi. Ver ../versiones/v5.13.md.
+# v5.14: mientras piensa, una espiral nitida y a todo brillo (antes casi no se
+# veia). Ver ../versiones/v5.14.md.
 #
 # Un turno a la vez: mientras el cubo habla, el microfono se ignora para que
 # no se escuche a si mismo. Ctrl-C para salir.
@@ -58,7 +60,7 @@ from cubo_usb import abrir_cubo
 from visual import Animador
 from voz import Frases, Voz, limpiar
 
-VERSION = "5.13"
+VERSION = "5.14"
 # v5: los fija principal(). INSTRUCCIONES reemplaza a config.INSTRUCCIONES si hay
 # personalidad.md, y SABER busca en los documentos.
 INSTRUCCIONES = None
